@@ -1,0 +1,8 @@
+# Local macOS and Xcode state
+.DS_Store
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# Local Swift build products
+.build/
