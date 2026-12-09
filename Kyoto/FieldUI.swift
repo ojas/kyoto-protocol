@@ -81,14 +81,20 @@ struct FieldInput: View {
     let title: String
     @Binding var text: String
     var limit = 150
+    @FocusState private var isFocused: Bool
+
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title).font(.caption.weight(.semibold)).foregroundStyle(Field.quiet)
             TextField(title, text: $text, axis: .vertical).lineLimit(1...4)
+                .accessibilityIdentifier(title)
+                .focused($isFocused)
                 .padding(10).background(Field.panel, in: RoundedRectangle(cornerRadius: 8))
                 .onChange(of: text) { _, value in
                     if value.count > limit { text = String(value.prefix(limit)) }
                 }
         }
+        .contentShape(Rectangle())
+        .simultaneousGesture(TapGesture().onEnded { isFocused = true })
     }
 }

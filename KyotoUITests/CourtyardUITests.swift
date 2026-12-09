@@ -8,6 +8,38 @@ final class CourtyardUITests: XCTestCase {
         add(attachment)
     }
 
+    @MainActor func testEditFixtureChangeAndReopen() throws {
+        #if targetEnvironment(simulator)
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+        app.buttons["Capture scene"].tap()
+        let scroll = app.scrollViews.firstMatch
+        scroll.swipeUp()
+
+        let caption = app.staticTexts["Fixture change"]
+        XCTAssertTrue(caption.isHittable)
+        // Tap inside the top padding of the visible input panel.
+        let panel = caption.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 1))
+            .withOffset(CGVector(dx: 0, dy: 9))
+        panel.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        app.typeText("Amber shield")
+        app.buttons["Save & close"].tap()
+
+        app.terminate()
+        app.launch()
+        app.buttons["Saved projects"].tap()
+        app.buttons.containing(.staticText, identifier: "Sample courtyard").firstMatch.tap()
+        app.scrollViews.firstMatch.swipeUp()
+        let saved = app.descendants(matching: .any).matching(identifier: "Fixture change")
+            .matching(NSPredicate(format: "value CONTAINS %@", "Amber shield")).firstMatch
+        XCTAssertTrue(saved.exists, "The reopened fixture change should contain the typed text.")
+        #else
+        throw XCTSkip("This test edits a bundled simulator study.")
+        #endif
+    }
+
     @MainActor func testSampleToBoardProposalAndReopen() throws {
         #if targetEnvironment(simulator)
         let app = XCUIApplication()

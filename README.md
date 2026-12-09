@@ -51,7 +51,7 @@ xcodebuild -project KyotoProtocol.xcodeproj -scheme KyotoProtocol \
 | Return visit | Storage and mismatch checks use mock metadata. The simulator verifies that a sample study cannot record an installation. A physical second visit must check alignment, actual settings reuse, and the dated installed photograph. |
 | Resident walk | Pending on site. Record a visibility task, spill observation, and decision with a resident or employee. |
 
-Xcode 27.2 built the unsigned arm64 iPhone app. The five unit tests and one UI walkthrough passed on an iPhone 17 Pro simulator running iOS 26.4. No physical field checks have run.
+Xcode 27.2 built the unsigned arm64 iPhone app. Five unit tests and two UI tests passed on an iPhone 17 Pro simulator running iOS 26.4. The text-entry test taps the padding in **Fixture change**, checks that the keyboard appears, types an edit, and verifies it after saving and relaunching. No physical field checks have run.
 
 The app target separates AVFoundation capture, frame analysis, Core Image rendering, project storage, PDF output, and SwiftUI interaction. The test targets are **KyotoTests** and **KyotoUITests**. The UI test attaches screenshots and the PDF unit test attaches a synthetic board sheet to the Xcode test report.
 
